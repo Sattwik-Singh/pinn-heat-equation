@@ -48,6 +48,10 @@ $$\hat u(x, t) = u_0(x) + \frac{t}{T}\, g(x)\, N_\theta(\phi(x), t)$$
 | Neumann | `1` | `cos(pi x)` |
 | Mixed | `sin(pi x / 2)` | `2 sin(pi x / 2) - 1` |
 
+The hard form only handles the homogeneous conditions defined in `src/heatpinn/problems.py`: zero value where a Dirichlet condition applies and zero slope where a Neumann condition applies (the mixed case has one of each). `_boundary_transform` in `src/heatpinn/pinn.py` uses factors that vanish at the ends or have zero slope there, so it cannot impose a non-zero boundary value. The initial profile must also already fit these conditions.
+
+Both forms take the initial profile from the exact series solution, through `exact_torch` in `src/heatpinn/pinn.py`. The hard form adds it in `HeatPINN.forward`; the soft form fits it through the penalty in `train()`. The initial profile is therefore not a separate input.
+
 ## Reproduce
 
 ```bash
