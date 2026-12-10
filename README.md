@@ -28,7 +28,7 @@ Full details are in the [paper](paper/main.pdf). Errors are relative L2.
 - **Hard enforcement wins on smooth problems:** median error was 0.003-0.005%, which is 2.2 to 4.4 times lower than the best soft weight.
 - **Heavier penalties hurt:** `w=100` gave the smallest boundary violation of the soft runs but the worst overall error.
 - **The advantage is conditional:** on the fast-decaying mode 8, hard enforcement failed (19-1154%) and soft enforcement was unreliable (5.7-60%).
-- **Classical solvers win here:** Crank-Nicolson reached 0.0018% in about 2 ms on the Dirichlet problem, against 0.0046% after about 108 s for the hard PINN.
+- **Classical solvers win here:** Crank-Nicolson with 160 grid cells reached 0.00185% in about 2 ms on the Dirichlet problem (median of 5 runs, `results/finite_difference.jsonl`), against 0.0046% after about 108 s for the hard PINN.
 - **Inverse problem:** with noisy sensors, a Crank-Nicolson fit recovered alpha about twice as accurately as the PINN, in about 23 ms against about 107 s.
 
 ![Boundary enforcement results](figures/boundary_enforcement.png)
